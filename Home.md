@@ -1,1 +1,1 @@
-Welcome to the gc-simple-home wiki!
+Welcome to the gc-simple-home (GCSH) wiki!
