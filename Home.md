@@ -10,5 +10,5 @@ You can set many name by separating the using the **|** symbol (i.e. **kitchen|k
 `"kitchen|kitchen one|small kitchen":{  
     "id":"3",  
     "type":"env"  
-}`
+}`  
 NOTE: the id should be fetch from the serial bridge. You can use the browser and look at the URL request.
