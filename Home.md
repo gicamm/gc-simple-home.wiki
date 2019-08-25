@@ -2,103 +2,13 @@ Gc-simple-home (GCSH) implements a pretty REST server for the Comelit ecosystem 
 
 
 ## Configuration
-The configuration file (**configuration.json**) includes all system parameters (such as Comelit Serial Bridge address, module addresses, custom commands and so on).
-`{
-   "network":{
-      "http-port":60001,
-      "https-port":60002,
-      "https-key-file":"conf/host.key",
-      "https-cert-file":"conf/host.crt",
-      "token":""
-   },
-   "domotica":{
-      "systemParameters":{
-         "targetAddress":"192.168.188.15"
-      },
-      "entities":{
-         "light":{
-            "commands":{
-               "on":"http://{targetAddress}/user/action.cgi?type=light&{type}1={id}&_=1548916457530",
-               "off":"http://{targetAddress}/user/action.cgi?type=light&{type}0={id}&_=1548916457530"
-            },
-            "env":{
-               "cucina":{
-                  "id":"1",
-                  "type":"env"
-               },
-               "salotto":{
-                  "id":"2",
-                  "type":"env"
-               },
-               "bagno|bagno 1|bagno giu":{
-                  "id":"3",
-                  "type":"env"
-               }
-            }
-         },
-         "shutter":{
-            "commands":{
-               "up":"http://{targetAddress}/user/action.cgi?type=shutter&{type}1={id}&_=1548925715292",
-               "down":"http://{targetAddress}/user/action.cgi?type=shutter&{type}0={id}&_=1548925715292"
-            },
-            "env":{
-               "salotto":{
-                  "id":"2",
-                  "type":"env"
-               },
-               "cucina":{
-                  "id":"3",
-                  "type":"env"
-               }
-            }
-         },
-         "clima":{
-            "commands":{
-               "on":"http://{targetAddress}/user/action.cgi?type=other&{type}1={id}&_=1548926656038",
-               "off":"http://{targetAddress}/user/action.cgi?type=other&{type}0={id}&_=1548926656050"
-            },
-            "env":{
-               "home":{
-                  "id":"0",
-                  "type":"num"
-               }
-            }
-         },
-         "alarm":{
-            "commands":{
-               "on":"http://{targetAddress}/user/action.cgi?vedo=1&tot={id}&_=1548938060394",
-               "off":"http://{targetAddress}/user/action.cgi?vedo=1&dis={id}&_=1548938060479"
-            },
-            "env":{
-               "garage":{
-                  "id":"2",
-                  "type":""
-               },
-               "casa":{
-                  "id":"4",
-                  "type":""
-               },
-               "mansarda":{
-                  "id":"0",
-                  "type":""
-               }
-            }
-         },
-         "scenario":{
-            "commands":{
-               "on":"http://{targetAddress}/user/action.cgi?scenario={id}&_=1548939193034"
-            },
-            "env":{
-               "luci":{
-                  "id":"0",
-                  "type":""
-               },
-               "salotto":{
-                  "id":"4",
-                  "type":""
-               }
-            }
-         }
-      }
-   }
+The configuration file (**conf/configuration.json**) includes all system parameters (such as Comelit Serial Bridge address, module addresses, custom commands and so on).
+The configuration can change at runtime (system will load it when some change happens).
+Every env (an env can be a room, i.e. kitchen) can be addressed with more names.
+You can set many name by separating the using the **|** symbol (i.e. **kitchen|kitchen one|small kitchen**).
+
+`"kitchen|kitchen one|small kitchen":{
+    "id":"3",
+    "type":"env"
 }`
+NOTE: the id should be fetch from the serial bridge. You can use the browser and look at the URL request.
