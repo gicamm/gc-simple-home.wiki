@@ -182,6 +182,14 @@ Allowed parameters are:
 * cmd: the command such as on, off. (It can be customizable).
 * token: it authenticates the request. It can be left black (dangerous)
 
+### Example
+`{
+   "target":"kitchen",
+   "token":"eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiIiLCJQcm9qZWN0IEFkbWluaXN0cmF0b3IiXX0",
+   "cmd":"on",
+   "entity":"light"
+}`
+
 ## IFTTT
 If This Then That, also known as IFTTT, is a free web-based service to create chains of simple conditional statements, called applets.
 An applet is triggered by changes that occur within other web services such as Google Assistant, Amazon Alexa, Gmail, Facebook, Telegram, Instagram, or Pinterest.
@@ -212,10 +220,12 @@ You can build the code by using the GO Lang compiler.
 `go build --ldflags '-w -linkmode external -extldflags "-static"' -o gcsh-alpine main.go`
 
 #### X86_64
-go build -o gcsh-alpine main.go
+`go build -o gcsh-alpine main.go`
 
 ## Execution
 Run gcsh. It will look at the configuration.json file.
 `gcsh`
 
 ## Docker
+Start the container and expose the port:
+`docker run -d -i -t -p 60001:60001 gcammarata/gcsh`
