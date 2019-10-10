@@ -227,5 +227,9 @@ Run gcsh. It will look at the configuration.json file.
 `gcsh`
 
 ## Docker
+GCSH is also available containerized on Docker.
+https://cloud.docker.com/repository/docker/gcammarata/gcsh
+
+### Run GCSH on Docker
 Start the container and expose the port:
 `docker run -d -i -t -p 60001:60001 gcammarata/gcsh`
