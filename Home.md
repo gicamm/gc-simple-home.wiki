@@ -232,4 +232,4 @@ https://cloud.docker.com/repository/docker/gcammarata/gcsh
 
 ### Run GCSH on Docker
 Start the container and expose the port:
-`docker run -d -i -t -p 60001:60001 gcammarata/gcsh`
+`docker run -d -i -t -p 60001:60001 --name gcsh gcammarata/gcsh`
