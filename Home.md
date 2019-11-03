@@ -282,4 +282,4 @@ networks:
       config:
         - subnet: 172.99.0.0/24
 ```
-Do not miss to edit the **conf/configuration.json** file inside the **gcsh-conf** volume 
+Do not miss to edit the **conf/configuration.json** file inside the **gcsh-conf** volume.
