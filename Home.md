@@ -246,7 +246,8 @@ I suggest using a volume ant than edit the file inside it. In any case, you can 
 ### Docker compose
 Below the **docker-compose.yml** file
 
-```version: '3'
+```
+version: '3'
 
 services:
 
