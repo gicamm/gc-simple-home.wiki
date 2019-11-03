@@ -242,3 +242,42 @@ I suggest using a volume ant than edit the file inside it. In any case, you can 
 
 #### Push the file to the container
 `docker cp configuration.json gcsh:/root/conf/`
+
+### Docker compose
+Below the **docker-compose.yml** file
+
+`version: '3'
+
+services:
+
+  ####
+  # GCSH
+  ####
+  gcsh:
+    image: gcammarata/gcsh
+    networks:
+      gcsh_net:
+        ipv4_address: 172.99.0.99
+    restart: always
+    volumes:
+      - gcsh-conf:/root/conf
+    ports:
+      - 60001:60001            # GCSH rest server
+
+#========
+# Volumes
+#========
+volumes:
+  gcsh-conf:
+
+#========
+# Networks
+#========
+networks:
+  gcsh_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.99.0.0/24
+`
