@@ -36,7 +36,7 @@ GCSH loads the configuration at runtime.
     "https-port":60002,
     "https-key-file":"conf/host.key",
     "https-cert-file":"conf/host.crt",
-    "token":""
+    "token":"EA8YpvgiN475TRYujKJs2XP1meQswg"
   },
   "domotica":{
     "systemParameters":{
@@ -195,13 +195,13 @@ The  GCSH currentry supports only the POST.
 Allowed parameters are:
 * entity: the entity name such as light, shutter, scenario. (It can be customizable)
 * cmd: the command such as on, off. (It can be customizable).
-* token: it authenticates the request. It can be left black (dangerous)
+* token: it authenticates the request. It can be left black (dangerous). ***Please change the default token***.
 
 ### Example
 ```
 {
    "target":"kitchen",
-   "token":"eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiIiLCJQcm9qZWN0IEFkbWluaXN0cmF0b3IiXX0",
+   "token":"EA8YpvgiN475TRYujKJs2XP1meQswg",
    "cmd":"on",
    "entity":"light"
 }
@@ -224,7 +224,7 @@ An applet is triggered by changes that occur within other web services such as G
 ```
 {
    "target":"{{TextField}}",
-   "token":"my_token",
+   "token":"EA8YpvgiN475TRYujKJs2XP1meQswg",
    "cmd":"on",
    "entity":"light"
 }
